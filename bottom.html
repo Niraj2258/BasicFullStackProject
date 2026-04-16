@@ -1,0 +1,141 @@
+<html> 
+<head> 
+<title> bottom</title> 
+
+<style>
+body.col {
+   background-color:lightblue;
+   text-align:center;
+}
+
+.product-container {
+   display:flex;
+   flex-wrap:wrap;
+   justify-content:center;
+   gap:40px;
+   margin-top:30px;
+}
+h2
+{
+  color:lightblue;
+}
+.product {
+    background-image: url("wadpic.jpg");
+    background-size: cover;          /* 🔥 important */
+    background-position: center;     /* 🔥 important */
+    background-repeat: no-repeat;    /* 🔥 important */
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+    width: 200px;
+    height: 150px;                  /* 🔥 MOST IMPORTANT */
+}
+
+button {
+   margin-top:10px;
+   padding:8px 12px;
+   background-color:blue;
+   color:white;
+   border:none;
+   border-radius:5px;
+   cursor:pointer;
+}
+
+button:hover {
+   background-color:darkblue;
+}
+
+#cart {
+   margin-top:20px;
+   font-size:18px;
+   color:red;
+}
+</style>
+
+</head> 
+
+<body class="col"> 
+
+<h1>Order our top brands</h1> 
+
+<div id="cart">Cart Items: 0</div>
+
+<div class="product-container">
+
+   <div class="product">
+      <h2>Nike</h2>
+      <p>Price: ₹1999</p>
+      <button onclick="addToCart('Nike')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Adidas</h2>
+      <p>Price: ₹1799</p>
+      <button onclick="addToCart('Adidas')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Reebok</h2>
+      <p>Price: ₹1499</p>
+      <button onclick="addToCart('Reebok')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Puma</h2>
+      <p>Price: ₹1699</p>
+      <button onclick="addToCart('Puma')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Roadster</h2>
+      <p>Price: ₹1199</p>
+      <button onclick="addToCart('Roadster')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Bewakoof</h2>
+      <p>Price: ₹1799</p>
+      <button onclick="addToCart('Bewakoof')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Allen Solly</h2>
+      <p>Price: ₹2799</p>
+      <button onclick="addToCart('AllenSolly')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Peter England</h2>
+      <p>Price: ₹1799</p>
+      <button onclick="addToCart('Peter England')">Add to Cart</button>
+   </div>
+
+   <div class="product">
+      <h2>Otto</h2>
+      <p>Price: ₹1799</p>
+      <button onclick="addToCart('Otto')">Add to Cart</button>
+   </div>
+</div>
+
+<script>
+// Load existing cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Show cart count on load
+document.getElementById("cart").innerHTML = "Cart Items: " + cart.length;
+
+function addToCart(product) {
+
+    cart.push(product);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    document.getElementById("cart").innerHTML = "Cart Items: " + cart.length;
+
+    alert(product + " added to cart!");
+}
+</script>
+
+</body> 
+</html>

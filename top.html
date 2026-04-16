@@ -1,0 +1,26 @@
+<html> 
+<head> 
+<title>top</title> 
+<style>
+body.col
+{
+  background-color:white;
+}
+</style>
+<script>
+        window.onload = function ()
+        {
+            let name = localStorage.getItem("username");
+
+            document.getElementById("welcome").innerHTML =
+                "Welcome " + name+"👏👏👏";
+        }
+    </script>
+</head> 
+<body class="col"> 
+<center> 
+<b><h1 id="welcome" align="right">Welcome</h1></b>
+<b><h2>Search for your favourite products</h2></b> 
+<input type="submit" id="submit" value="Search for products and more"> 
+</body> 
+</html>

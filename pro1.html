@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Online shopping system</title>
+
+<!-- AngularJS Library -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+<style>
+h1 {
+   color:darkblue;
+   font-size:50px;
+}
+h2 {
+  color:black;
+  font-size:10px;
+}
+h2:hover {
+  color:grey;
+}
+body.col {
+    background-color: lightblue;
+    background-image: url("../images/bg.jpg");      
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+}
+label {
+   color:darkblue;
+}
+table {
+  margin: 50px auto;
+  border: 2px solid darkblue;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  width: 400px;
+}
+td {
+  text-align: center;
+}
+</style>
+
+<script>
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope, $window) {
+
+    $scope.email = "";
+    $scope.password = "";
+
+    $scope.hello = function() {
+        alert("Welcome to the online shopping system please login!");
+    };
+
+    $scope.sendData = function() {
+
+        if($scope.email.length == 0) {
+            alert("Please enter email");
+            return;
+        }
+
+        var flag = 0;
+
+        for(var i = 0; i < $scope.email.length; i++) {
+            if($scope.email.charAt(i) == "@") {
+                flag = 1;
+                break;
+            }
+        }
+
+        if(flag == 0) {
+            alert("Please enter a valid email");
+            return;
+        }
+
+        if(flag == 1) {
+            var username = $scope.email.split("@")[0];
+            localStorage.setItem("username", username);
+
+            $window.location.href = "home.html";
+        }
+    };
+});
+</script>
+
+</head>
+
+<body class="col" ng-app="myApp" ng-controller="myCtrl" ng-init="hello()">
+
+<table>
+<tr>
+<td>
+
+<h1> Online shopping system</h1>
+
+<center>
+
+<form>
+
+<b><label>Enter email</label><br></b>
+<input type="email" ng-model="email"><br>
+
+<b><label>Enter Password</label><br></b>
+<input type="password" ng-model="password"><br><br>
+
+<button type="button" ng-click="sendData()">Login</button>
+
+</form>
+
+<form action="fp.html">
+<input type="submit" value="forgot password?"><br><br>
+</form>
+
+<a href="login.html">create account</a>
+
+<h2>@all rights reserved</h2>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
