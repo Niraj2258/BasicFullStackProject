@@ -21,7 +21,7 @@ h2:hover {
 }
 body.col {
     background-color: lightblue;
-    background-image: url("../images/bg.jpg");      
+    background-image: url("images/back.jpg");      
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -80,7 +80,6 @@ app.controller("myCtrl", function($scope, $window) {
             var username = $scope.email.split("@")[0];
             localStorage.setItem("username", username);
 
-            $window.location.href = "home.html";
         }
     };
 });
@@ -98,15 +97,15 @@ app.controller("myCtrl", function($scope, $window) {
 
 <center>
 
-<form>
+<form action="LoginServlet" method="post">
 
 <b><label>Enter email</label><br></b>
-<input type="email" ng-model="email"><br>
+<input type="email" name="email" ng-model="email"><br>
 
 <b><label>Enter Password</label><br></b>
-<input type="password" ng-model="password"><br><br>
+<input type="password" name="password" ng-model="password"><br><br>
 
-<button type="button" ng-click="sendData()">Login</button>
+<button type="submit">Login</button>
 
 </form>
 

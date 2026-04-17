@@ -2,58 +2,58 @@
 <head>
 <title>left</title>
 
+<meta charset="UTF-8">
+
 <style>
 .col {
   font-size:20px;
 }
 body.main {
   background-color:lightgreen;
+  text-align:center;
 }
-ul {
-  text-align:left;
+a {
+  text-decoration:none;
+  color:black;
+}
+a:hover {
+  color:blue;
 }
 button {
   margin-top:10px;
   padding:5px 10px;
+  cursor:pointer;
 }
 </style>
 
 <script>
-function loadOrders() {
-
-    let orders = JSON.parse(localStorage.getItem("cart")) || [];
-
-    let list = document.getElementById("orderList");
-
-    if(orders.length == 0) {
-        list.innerHTML = "<li>No orders yet</li>";
-    } else {
-        for(let i = 0; i < orders.length; i++) {
-            list.innerHTML += "<li>" + orders[i] + "</li>";
-        }
-    }
-}
-
-// Clear cart (Logout simulation)
-function clearOrders() {
-    localStorage.removeItem("cart");
-    alert("Logged out! Cart cleared.");
-    location.reload();
+// Logout function
+function logout() {
+    // Clear session by redirecting to login page
+    alert("Logged out successfully!");
+    top.location.href = "pro1.html";
 }
 </script>
 
 </head>
 
-<body class="main" onload="loadOrders()">
+<body class="main">
 
-<h1 class="col">Your Orders</h1>
+<h1 class="col">Dashboard</h1>
 
-<ul id="orderList"></ul>
+<!-- 🟢 PROFILE LINK -->
+<h2 class="col">
+    <a href="ProfileServlet" target="bottom">👤 Your Profile</a>
+</h2>
 
-<h2 class="col">👤Your profile</h2>
+<!-- 🟢 (Optional future) Orders -->
+<h2 class="col">
+    <a href="#">🛒 Your Orders</a>
+</h2>
 
+<!-- 🟢 LOGOUT -->
 <h3 class="col">
-    <button onclick="clearOrders()">Logout</button>
+    <button onclick="logout()">Logout</button>
 </h3>
 
 </body>
